@@ -7,7 +7,6 @@ vim.pack.add {
   'https://github.com/MunifTanjim/nui.nvim',
 }
 
-vim.keymap.set('n', '<leader>d', '<Cmd>Neotree toggle<CR>', { desc = 'Toggle file explorer', silent = true })
 
 require('neo-tree').setup {
   filesystem = {

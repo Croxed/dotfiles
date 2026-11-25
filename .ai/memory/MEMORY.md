@@ -1,1 +1,2 @@
 - [zsh config layout](zsh-config-layout.md) — file layout, deferred zoxide, PATH dedupe
+- [nvim config](nvim-config.md) — vim.pack setup, explicit LSP enable, headless test recipe

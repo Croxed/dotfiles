@@ -1,28 +1,6 @@
 local gh = require('config.utils').gh
 
--- [[ Installing and Configuring Plugins ]]
---
--- To install a plugin simply call `vim.pack.add` with its git url.
--- This will download the default branch of the plugin, which will usually be `main` or `master`
--- You can also have more advanced specs, which we will talk about later.
---
--- For most plugins its not enough to install them, you also need to call their `.setup()` to start them.
---
--- For example, lets say we want to install `guess-indent.nvim` - a plugin for
--- automatically detecting and setting the indentation.
---
--- We first install it from https://github.com/NMAC427/guess-indent.nvim
--- and then call its `setup()` function to start it with default settings.
--- Here is a more advanced configuration example that passes options to `gitsigns.nvim`
---
--- See `:help gitsigns` to understand what each configuration key does.
--- Adds git related signs to the gutter, as well as utilities for managing changes
 -- [[ Colorscheme ]]
--- You can easily change to a different colorscheme.
--- Change the name of the colorscheme plugin below, and then
--- change the command under that to load whatever the name of that colorscheme is.
---
--- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
 vim.pack.add { { name = 'catppuccin', src = gh 'catppuccin/nvim' } }
 ---@diagnostic disable-next-line: missing-fields
 require('catppuccin').setup {
@@ -81,7 +59,7 @@ statusline.setup {
 if vim.fn.argc() == 0 then
   local starter = require 'mini.starter'
   starter.setup {
-    header = 'KICKSTART.NVIM',
+    header = 'NVIM',
     items = {
       starter.sections.builtin_actions(),
       starter.sections.recent_files(8, false),
@@ -133,5 +111,3 @@ vim.api.nvim_create_autocmd('VimEnter', {
   end,
 })
 
--- ... and there is more!
---  Check out: https://github.com/nvim-mini/mini.nvim

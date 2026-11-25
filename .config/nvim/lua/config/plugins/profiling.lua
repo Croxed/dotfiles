@@ -2,9 +2,10 @@ local gh = require('config.utils').gh
 
 -- Interactive startup profiler. It launches child Neovim processes with
 -- `--startuptime` and presents the aggregated result in a readable buffer.
-vim.pack.add { gh 'dstein64/vim-startuptime' }
-
-vim.keymap.set('n', '<leader>us', '<Cmd>StartupTime<CR>', {
+vim.keymap.set('n', '<leader>us', function()
+  vim.pack.add { gh 'dstein64/vim-startuptime' }
+  vim.cmd 'StartupTime'
+end, {
   desc = 'Profile Neovim startup',
   silent = true,
 })
