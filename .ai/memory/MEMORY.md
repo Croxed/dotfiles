@@ -1,2 +1,3 @@
 - [zsh config layout](zsh-config-layout.md) — file layout, deferred zoxide, PATH dedupe
 - [nvim config](nvim-config.md) — vim.pack setup, explicit LSP enable, headless test recipe
+- [Ghostty over SSH](ghostty-ssh.md) — ssh-env only, no remote terminfo installs

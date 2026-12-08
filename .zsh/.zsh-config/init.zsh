@@ -18,7 +18,6 @@ if [ -d /opt/homebrew/share/zsh/site-functions ]; then
   fpath+=(/opt/homebrew/share/zsh/site-functions)
 fi
 
-setopt NULL_GLOB
 # all candidated for sourcing into path
 declare -a path_candidate
 path_candidate=(
@@ -35,7 +34,6 @@ path_candidate=(
     "$HOME/.bin"
     "/opt/homebrew/bin"
     "$HOME/n/bin"
-    "$HOME/.symfony/bin"
     "$HOME/.phpenv/shims"
     "$HOME/.cabal/bin"
     "$HOME/.rbenv/bin"
@@ -57,7 +55,7 @@ path_candidate=(
     "/usr/local/share/npm/bin"
     "/usr/local/opt/coreutils/libexec/gnubin"
     "/usr/bin/core_perl"
-    "$HOME"/Library/Python/*/bin
+    "$HOME"/Library/Python/*/bin(N)
     )
 
 if [ -d "$HOME/.go" ]; then
@@ -68,24 +66,24 @@ if [ "${GOROOT}x" != "x" ]; then
   path+=("$GOPATH/bin")
 fi
 
-# add all specified oaths to the path if not already present, the -U flag means 'unique'
-typeset -U path=($path_candidate[@] $path[@])
+# prepend candidates that exist as directories; -U keeps entries unique
+typeset -U path=(${^path_candidate}(N-/) $path[@])
 
 # strip empty fields from the path
 path=("${path[@]:#}")
 
 _source_zsh_config() {
   # source shell configuration files
-  for f in "$SIMPL_ZSH_DIR"/plugins/*.zsh; do
+  for f in "$SIMPL_ZSH_DIR"/plugins/*.zsh(N); do
       source "$f"
   done
 
-  for f in "$SIMPL_ZSH_DIR"/settings/*.zsh; do
+  for f in "$SIMPL_ZSH_DIR"/settings/*.zsh(N); do
       source "$f" 2>/dev/null
   done
 
   if [ -d "$HOME"/.zsh-settings ]; then
-      for f in "$HOME"/.zsh-settings/*.zsh; do
+      for f in "$HOME"/.zsh-settings/*.zsh(N); do
           source "$f" 2>/dev/null
       done
   fi
@@ -113,7 +111,7 @@ export DEJA_HIGHLIGHT_STYLE='fg=8'
 
 croxed_update_bins() {
     local f
-    for f in "$SIMPL_ZSH_DIR/install"/*.zsh; do
+    for f in "$SIMPL_ZSH_DIR/install"/*.zsh(N); do
         zsh "$f"
     done
     unset f

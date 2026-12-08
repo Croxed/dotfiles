@@ -31,6 +31,7 @@
 !.config/fish/config.fish
 !.config/fish/fishfile
 !.config/zsh-patina
+!.config/ghostty
 !.config/i3blocks
 !.config/i3blocks/config
 
@@ -53,3 +54,4 @@ neovim.version
 .config/nvim/sessions
 .config/nvim/.luarc.json
 .zsh/.zsh-config/cache
+.DS_Store

@@ -1,0 +1,11 @@
+theme = "catppuccin-macchiato"
+
+# Lets create some space
+window-padding-x = 15
+window-padding-y = 15
+
+# Font things
+font-family = "JetBrainsMono Nerd Font Mono"
+font-size = 15
+# Over SSH, fall back to TERM=xterm-256color; never installs terminfo remotely.
+shell-integration-features = ssh-env

@@ -228,98 +228,40 @@ function _z4h_generate_completion() {
 
 
 # ============================================================================
-# kubectl
-#
-# z4h deliberately installs its own lazy completion for kubectl.
+# kubectl, helm, oc: lazy generated completion, built on first TAB.
 # ============================================================================
 
-function _z4h_complete_kubectl() {
+function _z4h_complete_lazy() {
   setopt localoptions
 
-  # Remove our wrapper temporarily so kubectl's generated completion can
-  # register the real function.
-  unset '_comps[kubectl]'
+  local cmd="$service"
 
-  if ! _z4h_generate_completion kubectl completion zsh; then
+  # Remove our wrapper temporarily so the generated completion can register
+  # the real function.
+  unset "_comps[$cmd]"
+
+  if ! _z4h_generate_completion "$cmd" completion zsh; then
+    _comps[$cmd]=_z4h_complete_lazy
     _default "$@"
     return
   fi
 
-  local fn="${_comps[kubectl]-}"
+  local fn="${_comps[$cmd]-}"
 
-  if [[ -n "$fn" && "$fn" != "_z4h_complete_kubectl" ]]; then
+  if [[ -n "$fn" && "$fn" != "_z4h_complete_lazy" ]]; then
     "$fn" "$@"
   else
     _default "$@"
   fi
 
-  # Reinstate lazy wrapper for future shells/completion refreshes.
-  _comps[kubectl]=_z4h_complete_kubectl
+  # Reinstate lazy wrapper for future completion refreshes.
+  _comps[$cmd]=_z4h_complete_lazy
 }
 
-if (( $+commands[kubectl] )); then
-  compdef _z4h_complete_kubectl kubectl
-fi
-
-
-# ============================================================================
-# helm
-# ============================================================================
-
-function _z4h_complete_helm() {
-  setopt localoptions
-
-  unset '_comps[helm]'
-
-  if ! _z4h_generate_completion helm completion zsh; then
-    _default "$@"
-    return
-  fi
-
-  local fn="${_comps[helm]-}"
-
-  if [[ -n "$fn" && "$fn" != "_z4h_complete_helm" ]]; then
-    "$fn" "$@"
-  else
-    _default "$@"
-  fi
-
-  _comps[helm]=_z4h_complete_helm
-}
-
-if (( $+commands[helm] )); then
-  compdef _z4h_complete_helm helm
-fi
-
-
-# ============================================================================
-# OpenShift oc
-# ============================================================================
-
-function _z4h_complete_oc() {
-  setopt localoptions
-
-  unset '_comps[oc]'
-
-  if ! _z4h_generate_completion oc completion zsh; then
-    _default "$@"
-    return
-  fi
-
-  local fn="${_comps[oc]-}"
-
-  if [[ -n "$fn" && "$fn" != "_z4h_complete_oc" ]]; then
-    "$fn" "$@"
-  else
-    _default "$@"
-  fi
-
-  _comps[oc]=_z4h_complete_oc
-}
-
-if (( $+commands[oc] )); then
-  compdef _z4h_complete_oc oc
-fi
+for cmd in kubectl helm oc; do
+  (( $+commands[$cmd] )) && compdef _z4h_complete_lazy "$cmd"
+done
+unset cmd
 
 
 # ============================================================================

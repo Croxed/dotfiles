@@ -7,7 +7,7 @@ _install_and_source_sdkman() {
         local tempFile="$(mktemp)"
         curl -s "https://get.sdkman.io" >"${tempFile}"
         bash "${tempFile}" 1>/dev/null 2>&1
-        if ! $?; then
+        if (( $? )); then
             printf 'Installation failed\n'
         else
             printf 'Installation complete\n'
