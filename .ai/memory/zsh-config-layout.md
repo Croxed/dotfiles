@@ -1,7 +1,5 @@
-# zsh config layout & pitfalls
-- ~/.zshrc (zimfw + p10k) sources ~/.zsh/.zsh-config/init.zsh (plugins/*.zsh, settings/*.zsh, deja, zsh-patina); both tracked in ~/.dotfiles.
-- zoxide is loaded via zsh-defer, so `cd` wrapper must fall back to `builtin cd` until `z` exists.
-- PATH's `typeset -U` attribute gets lost in the plugin chain; dedupe is re-applied at the end of .zshrc.
-- GOPATH/SDKMAN_DIR must be exported before init.zsh is sourced.
+# zsh pitfalls
+- In .zshrc keep `bindkey -e` before init.zsh and custom bindkeys after it, or plugins (e.g. fzf.zsh) steal keys.
+- The plugin chain drops PATH's `typeset -U`; keep the re-apply at the end of .zshrc.
+- Ctrl-R is the custom z4h-fzf-history; user disliked atuin there. Atuin stays for history recording and its MCP server.
 - Startup baseline: ~80ms (`/usr/bin/time zsh -ic exit`).
-- Ctrl-R = custom z4h-fzf-history in .zshrc (user tried atuin, disliked it). plugins load alphabetically after .zshrc bindings, so plugins (e.g. fzf.zsh) can steal keys.

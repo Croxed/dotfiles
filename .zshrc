@@ -578,37 +578,8 @@ function z4h-forward-char() {
 
 zle -N z4h-forward-char
 
-# ============================================================================
-# Key bindings
-#
-# z4h configuration:
-#
-# Shift+Left   previous directory
-# Shift+Right  next directory
-# Shift+Up     parent
-# Shift+Down   child picker
-#
-# Ctrl+R       history
-# Right        accept full autosuggestion
-# ============================================================================
-
+# Before init.zsh: selects the keymap its plugins bind into.
 bindkey -e
-
-bindkey '^/' undo
-bindkey '^[/' redo
-
-bindkey '^[[1;2D' z4h-cd-back
-bindkey '^[[1;2C' z4h-cd-forward
-bindkey '^[[1;2A' z4h-cd-up
-bindkey '^[[1;2B' z4h-cd-down
-
-bindkey '^R' z4h-fzf-history
-
-bindkey '^[[C' z4h-forward-char
-
-bindkey '^[[A' history-substring-search-up
-bindkey '^[[B' history-substring-search-down
-
 
 # ============================================================================
 # Powerlevel10k configuration
@@ -624,6 +595,35 @@ export GOPATH="$HOME/go"
 export SDKMAN_DIR="$HOME/.sdkman"
 
 . "${SIMPL_ZSH_DIR}/init.zsh"
+
+# ============================================================================
+# Key bindings (after init.zsh, so plugins cannot override them)
+#
+# z4h configuration:
+#
+# Shift+Left   previous directory
+# Shift+Right  next directory
+# Shift+Up     parent
+# Shift+Down   child picker
+#
+# Ctrl+R       history
+# Right        accept full autosuggestion
+# ============================================================================
+
+bindkey '^/' undo
+bindkey '^[/' redo
+
+bindkey '^[[1;2D' z4h-cd-back
+bindkey '^[[1;2C' z4h-cd-forward
+bindkey '^[[1;2A' z4h-cd-up
+bindkey '^[[1;2B' z4h-cd-down
+
+bindkey '^R' z4h-fzf-history
+
+bindkey '^[[C' z4h-forward-char
+
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
 
 zimfw-update --auto
 
