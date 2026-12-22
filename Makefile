@@ -1,6 +1,6 @@
 DOTPATH    := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 CANDIDATES := $(wildcard .??*)
-EXCLUSIONS := .DS_Store .git .gitmodules .travis.yml .gitignore .config
+EXCLUSIONS := .DS_Store .git .gitmodules .travis.yml .gitignore .config .ai
 DOTFILES   := $(filter-out $(EXCLUSIONS), $(CANDIDATES))
 CONFIGCANDIDATES := $(wildcard .config/*)
 CONFIGDOTS := $(filter-out $(EXCLUSIONS), $(CONFIGCANDIDATES))
@@ -23,9 +23,8 @@ deploy: ## Create symlink to home directory
 init: ## Setup environment settings
 	@DOTPATH=$(DOTPATH) bash $(DOTPATH)/dependencies/install.sh
 
-test: ## Test dotfiles and init scripts
-	@#DOTPATH=$(DOTPATH) bash $(DOTPATH)/etc/test/test.sh
-	@echo "test is inactive temporarily"
+test: ## Syntax-check the zsh files
+	@status=0; for f in .zshrc .zshenv $$(git ls-files '*.zsh'); do zsh -n "$$f" || status=1; done; exit $$status
 
 update: ## Fetch changes for this repo
 	git pull origin master
@@ -36,11 +35,10 @@ update: ## Fetch changes for this repo
 install: update deploy init ## Run make update, deploy, init
 	@exec $$SHELL
 
-clean: ## Remove the dot files and this repo
-	@echo 'Remove dot files in your home directory...'
-	@-$(foreach val, $(DOTFILES), rm -vrf $(HOME)/$(val);)
-	@-$(foreach val, $(CONFIGDOTS), rm -vrf $(HOME)/$(val);)
-	-rm -rf $(DOTPATH)
+clean: ## Remove the symlinks that point into this repo
+	@for f in $(DOTFILES) $(CONFIGDOTS); do \
+		if [ "$$(readlink "$(HOME)/$$f")" = "$(DOTPATH)/$$f" ]; then rm -v "$(HOME)/$$f"; fi; \
+	done
 
 help: ## Self-documented Makefile
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
